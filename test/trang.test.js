@@ -36,3 +36,7 @@ test('xuống dòng không tràn bề rộng, không mất chữ, quá dài thì
   assert.equal(cat.length, 2);
   assert.ok(cat[1].endsWith('…') && [...cat[1]].length <= 10);
 });
+
+test('gửi lại khi đang ở sẵn màn hình kết quả (tải lại trang, bấm Back) vẫn ra kết quả', () => {
+  assert.ok(app.includes("toi('#phieu')")); assert.ok(!app.includes("location.hash = '#phieu'"));
+});

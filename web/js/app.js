@@ -33,6 +33,8 @@ function doiTrang({ dau = false } = {}) {
   if (phieu) $('kq-tieu-de').focus({ preventScroll: true });
 }
 addEventListener('hashchange', () => doiTrang());
+/** Đang ở đúng hash đó (tải lại trang, hoặc bấm Back về) thì không có hashchange, nên phải tự đổi trang. */
+const toi = (hash) => { if (location.hash === hash) doiTrang(); else location.hash = hash; };
 
 // ---------- Ảnh: gửi hoặc lưu ----------
 
@@ -92,7 +94,7 @@ don.addEventListener('submit', async (e) => {
       h('button', { class: 'nut', type: 'button', onclick: () => { $('b-ten').value = r.ten; location.hash = '#nghia-dia'; } }, 'Đưa vào nghĩa địa đú')));
   }
   coPhieu = true;
-  location.hash = '#phieu';
+  toi('#phieu');
 });
 $('kham-lai').addEventListener('click', () => { don.reset(); coPhieu = false; location.hash = '#kham'; });
 

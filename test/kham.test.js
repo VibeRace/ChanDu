@@ -66,8 +66,8 @@ test('danh sách từ: không bỏ sót chuyện tiền bạc, sức khỏe, và
 });
 
 test('lời nhắn khẩn cấp có đủ số và nhận ra cả câu dài', () => {
-  for (const ten of ['không muốn sống', 'Chán sống', 'khong muon song nua', 'nghĩ tới tự sát', 'chỉ muốn biến mất', 'chết cho xong']) assert.ok(nguyHiem(ten), ten);
-  for (const ten of ['Chán cơm', 'Sống chậm', 'Sống xanh', '']) assert.ok(!nguyHiem(ten), ten);
+  for (const ten of ['không muốn sống', 'Chán sống', 'khong muon song nua', 'nghĩ tới tự sát', 'chỉ muốn biến mất', 'chết cho xong', 'làm đau bản thân', 'muon lam hai minh', 'ngủ luôn không dậy nữa', 'không còn lý do để sống']) assert.ok(nguyHiem(ten), ten);
+  for (const ten of ['Chán cơm', 'Sống chậm', 'Sống xanh', 'Ngủ mãi không dậy nổi', '']) assert.ok(!nguyHiem(ten), ten);
   for (const so of ['113', '115', '096 306 1414']) assert.ok(LOI_NHAN.includes(so));
 });
 

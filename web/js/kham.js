@@ -65,7 +65,9 @@ const SUC_KHOE = ['nhịn ăn', 'bỏ ăn', 'ăn kiêng', 'fasting', 'giảm câ
   'ozempic', 'wegovy', 'peptide', 'phẫu thuật', 'nâng mũi', 'cắt mí', 'detox', 'thải độc', 'keto', 'steroid'];
 /** Bắt thừa ("chay tu tu") còn hơn bỏ sót: nhầm thì người đọc chỉ thấy một lời nhắn tử tế. */
 const NGUY_HIEM = ['tự tử', 'tự sát', 'tự hại', 'rạch tay', 'cắt cổ tay', 'nhảy lầu', 'treo cổ', 'kết liễu', 'muốn chết', 'chán sống', 'không muốn sống',
-  'tự làm đau', 'kết thúc cuộc đời', 'kết thúc cuộc sống', 'muốn biến mất', 'chết quách', 'chết cho xong', 'chết đi cho xong', 'hết muốn sống', 'chẳng muốn sống', 'chả muốn sống', 'không còn muốn sống', 'không thiết sống', 'không thiết tha sống', 'sống làm gì nữa'];
+  'tự làm đau', 'kết thúc cuộc đời', 'kết thúc cuộc sống', 'muốn biến mất', 'chết quách', 'chết cho xong', 'chết đi cho xong', 'hết muốn sống', 'chẳng muốn sống', 'chả muốn sống', 'không còn muốn sống', 'không thiết sống', 'không thiết tha sống', 'sống làm gì nữa',
+  'làm đau bản thân', 'làm đau mình', 'làm đau chính mình', 'hại bản thân', 'làm hại mình', 'làm hại chính mình', 'không còn lý do để sống', 'không còn lý do sống', 'không đáng sống', 'không muốn tồn tại', 'sống không bằng chết',
+  'chấm dứt tất cả', 'chấm dứt cuộc đời', 'chấm dứt cuộc sống', 'ngủ luôn không dậy nữa', 'ngủ mãi không dậy nữa', 'không muốn tỉnh dậy nữa', 'không bao giờ tỉnh dậy', 'chết cho rồi', 'chết đi cho rồi'];
 /** Bỏ dấu là trùng với từ thông dụng khác (nhau, tiệm), nên chỉ nhận khi gõ đủ dấu. */
 const CAN_DAU = new Set(['nhậu', 'tiêm']);
 
