@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Trang không được phép gửi dữ liệu đi đâu: connect-src 'none'. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Chán Đú: khám xem bạn thích thật hay đang đú</title>
+<link rel="canonical" href="https://viberace.github.io/ChanDu/">
+<meta name="description" content="Khám xem bạn thích thật hay đang chạy theo trào lưu, nhận phiếu có đóng dấu, và dựng bia cho những trào lưu đã bỏ. Không cài đặt, không gửi dữ liệu đi đâu.">
+<meta property="og:title" content="Chán Đú: khám xem bạn thích thật hay đang đú">
+<meta property="og:description" content="Trả lời năm câu, nhận phiếu có đóng dấu. Kèm nghĩa địa cho những trào lưu đã bỏ.">
+<meta property="og:url" content="https://viberace.github.io/ChanDu/">
+<meta property="og:image" content="https://viberace.github.io/ChanDu/mau.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Phiếu khám đú đóng dấu Được phép không biết, cạnh một tấm bia cho cây đàn ukulele">
+<meta property="og:site_name" content="Chán Đú">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181e28" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="khung dau">
+    <a class="ten" href="#kham"><img src="icon.svg" alt="" width="28" height="28">Chán Đú</a>
+    <nav aria-label="Trang"><a id="tab-kham" href="#kham">Khám đú</a><a id="tab-nghia" href="#nghia-dia">Nghĩa địa</a></nav>
+  </div>
+</header>
+
+<main class="khung">
+  <section id="trang-kham">
+    <form id="don" novalidate>
+      <h1>Bạn đang định chạy theo cái gì?</h1>
+      <p class="mo">Trả lời năm câu, nhận phiếu khám có đóng dấu: thích thật thì cứ làm, còn đú thì được miễn.</p>
+      <div class="the">
+        <div class="o">
+          <label for="ten">Trào lưu đang định theo</label>
+          <input id="ten" type="text" maxlength="40" autocomplete="off" placeholder="vd: Pickleball">
+          <div id="goi-y" class="goi-y"><button type="button">Pickleball</button><button type="button">Matcha</button><button type="button">Chạy marathon</button><button type="button">Dậy lúc 5 giờ sáng</button><button type="button">Học AI</button></div>
+        </div>
+        <div id="cau"></div>
+        <p id="loi" class="loi" role="alert"></p>
+        <button class="nut chinh to" type="submit">Khám</button>
+      </div>
+    </form>
+    <div id="kq" hidden>
+      <h1 id="kq-tieu-de" tabindex="-1"></h1>
+      <div id="kq-than"></div>
+      <button id="kham-lai" class="nut" type="button">Khám cái khác</button>
+    </div>
+  </section>
+
+  <section id="trang-nghia" hidden>
+    <h1>Nghĩa địa đú</h1>
+    <p class="mo">Nơi yên nghỉ của những trào lưu bạn đã bỏ. Không ai phán xét, vì ai cũng có vài nấm.</p>
+    <div class="dem">
+      <p id="tong"></p>
+      <ul id="ds"></ul>
+      <div class="dem-chan">
+        <button id="chup" class="nut chinh" type="button" hidden>Chụp cả nghĩa địa</button>
+        <span id="chup-ghi" class="nho" hidden>Ảnh hiện 4 bia trên cùng và đếm số còn lại.</span>
+        <label id="gia-hang" class="gat" hidden><input id="hien-gia" type="checkbox"> Hiện chi phí trên bia và ảnh</label>
+      </div>
+    </div>
+    <form id="chon-cat" class="the" novalidate>
+      <h2 id="b-tua">Dựng bia mới</h2>
+      <div class="o"><label for="b-ten">Trào lưu đã bỏ</label><input id="b-ten" type="text" maxlength="40" autocomplete="off" placeholder="vd: Đàn ukulele"></div>
+      <div class="hai">
+        <div class="o"><label for="b-song">Sống được bao lâu?</label><div class="ghep"><input id="b-song" type="number" inputmode="numeric" min="1" max="999" placeholder="19"><select id="b-donvi" aria-label="Đơn vị thời gian"></select></div></div>
+        <div class="o"><label for="b-nam">Mất năm nào? <span class="mo">(tùy chọn)</span></label><input id="b-nam" type="number" inputmode="numeric" min="1950"></div>
+      </div>
+      <div class="o"><label for="b-gia">Tốn bao nhiêu tiền? <span class="mo">(đồng, tùy chọn)</span></label><input id="b-gia" type="text" inputmode="numeric" autocomplete="off" placeholder="1.200.000"></div>
+      <div class="o"><label for="b-vi">Vì sao mất? <span class="mo">(tùy chọn)</span></label><input id="b-vi" type="text" maxlength="60" autocomplete="off" placeholder="vd: Đau đầu ngón tay"><div id="b-nn" class="goi-y"></div></div>
+      <p id="b-loi" class="loi" role="alert"></p>
+      <button id="b-luu" class="nut chinh to" type="submit">Chôn cất</button>
+      <button id="b-thoi" class="nut" type="button" hidden>Thôi, giữ nguyên</button>
+    </form>
+  </section>
+
+  <section id="hoi-dap" aria-labelledby="hd-tua">
+    <h2 id="hd-tua">Hỏi đáp</h2>
+    <details>
+      <summary>Đú là gì?</summary>
+      <p>Là chạy theo một thứ vì sợ mình bị bỏ lại, chứ chưa chắc vì thích. Đú không xấu, ai cũng từng đú vài lần. Trang này chỉ giúp bạn nhận ra trước khi mua đủ đồ.</p>
+    </details>
+    <details>
+      <summary>Chỉ số đú tính thế nào?</summary>
+      <p>Mỗi câu trả lời có một số điểm, cộng lại tối đa 100. <span id="moc"></span></p>
+      <div id="cham"></div>
+      <p>Điểm do tụi mình tự đặt cho vui, không dựa trên nghiên cứu nào.</p>
+    </details>
+    <details>
+      <summary>Câu trả lời và nghĩa địa của tôi có bị gửi đi đâu không?</summary>
+      <p>Không. Mọi thứ được tính trong trình duyệt của bạn, và trang tự chặn mọi kết nối gửi dữ liệu ra ngoài. Không có tài khoản, quảng cáo hay công cụ đếm lượt xem. Trang đặt trên GitHub Pages, nên GitHub vẫn thấy địa chỉ IP khi bạn mở trang, như với mọi trang web khác.</p>
+    </details>
+    <details>
+      <summary>Làm sao để giữ nghĩa địa lâu dài?</summary>
+      <p>Bia chỉ nằm trong trình duyệt bạn đang dùng, không tự chuyển sang máy khác. Chúng sẽ mất nếu bạn xóa dữ liệu duyệt web hoặc dùng cửa sổ ẩn danh, và một số trình duyệt tự dọn khi lâu không mở trang. Bia nào quý thì bấm Ảnh để lưu lại.</p>
+    </details>
+    <details>
+      <summary>Sao gõ bitcoin hay nhịn ăn lại không được chấm?</summary>
+      <p>Vì con dấu “Cứ làm” cho vui có thể bị hiểu thành lời khuyên. Chuyện tiền bạc và sức khỏe nên hỏi người có chuyên môn. Trang nhận ra theo danh sách từ nên có thể sót hoặc bắt nhầm, thấy thì báo giúp tụi mình.</p>
+    </details>
+    <details>
+      <summary>Tờ phiếu có giá trị gì không?</summary>
+      <p>Có giá trị gửi cho đứa bạn đang rủ. Ngoài ra thì không: đây không phải giấy tờ y tế hay lời khuyên chuyên môn.</p>
+    </details>
+    <details>
+      <summary>Góp ý hoặc báo lỗi ở đâu?</summary>
+      <p>Viết tại <a href="https://github.com/VibeRace/ChanDu/issues">trang góp ý trên GitHub</a> (cần tài khoản GitHub). Mã nguồn mở theo giấy phép MIT, bạn cứ lấy về sửa.</p>
+    </details>
+    <details>
+      <summary>Ai làm trang này?</summary>
+      <p><a href="https://viberace.github.io/">VibeRace</a>, chuỗi mini-app nhỏ làm cùng AI: miễn phí, riêng tư, không ép ai chạy đua. Đây là Tập #02. Tập #01 là <a href="https://viberace.github.io/ChanChay/">Chán Chạy</a>, app cho những ngày đôi giày chạy nằm bám bụi.</p>
+    </details>
+  </section>
+
+  <footer class="mo nho">
+    <p>Trang mở cho vui, chỉ khám chính bạn. Dữ liệu nằm trong trình duyệt này.</p>
+    <p>Chán Đú 1.0 · <a href="https://viberace.github.io/">VibeRace</a> · <a href="https://github.com/VibeRace/ChanDu">Mã nguồn</a> · Giấy phép MIT</p>
+  </footer>
+</main>
+
+<dialog id="hop" aria-label="Ảnh nghĩa địa đú"><div id="hop-than"></div><button id="hop-dong" class="nut" type="button">Đóng</button></dialog>
+<div id="bao" role="status" hidden></div>
+<noscript><p class="khung">Trang này cần JavaScript để khám.</p></noscript>
+</body>
+</html>

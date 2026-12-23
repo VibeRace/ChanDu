@@ -1,0 +1,35 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0}canvas{display:block}</style>
+<!-- Vẽ thử ảnh để xem bằng mắt: /test/anh-thu.html?mien (mở từ thư mục gốc của repo). ?og là ảnh xem trước web/mau.png, ?icon là web/icon-180.png. Trang này không được đăng. -->
+<script type="module">
+import { CAU, kham } from '../web/js/kham.js';
+import { veBia, veNghiaDia, vePhieu } from '../web/js/anh.js';
+const M = [
+  { ten: 'Đàn ukulele', song: 19, donVi: 'ngay', nam: 2021, gia: 1200000, vi: 'Đau đầu ngón tay.' },
+  { ten: 'Làm bánh mì men tự nhiên', song: 2, donVi: 'tuan', nam: 2020, gia: 850000, vi: 'Người rủ bỏ trước.' },
+  { ten: 'Pickleball', song: 3, donVi: 'thang', nam: 2025, gia: 4500000, vi: 'Mua đủ đồ xong là hết hứng.' },
+  { ten: 'Dậy lúc 5 giờ sáng', song: 1, donVi: 'ngay', nam: 2026, gia: null, vi: 'Trời mưa một hôm rồi thôi luôn.' },
+  { ten: 'W'.repeat(40), song: 999, donVi: 'thang', nam: 2026, gia: 99999999999, vi: 'Thuật toán đổi sang món khác nên mình cũng đổi theo cho kịp.' },
+];
+const v = (i) => Object.fromEntries(CAU.map((c) => [c.id, c.chon[i].id])), q = location.search.slice(1), N = '23/12/2026';
+const P = { mien: () => kham('Pickleball', { biet: 'tuan', khoe: 'thoi', ai: 'mang', cu: 'goc', mua: 'gio' }), cho: () => kham('Dậy lúc 5 giờ sáng', { biet: 'tuan', khoe: 'it', ai: 'ban', cu: 'goc', mua: 'chua' }),
+  thich: () => kham('Matcha', { biet: 'nam', khoe: 'van', ai: 'tu', cu: 'dung', mua: 'vai' }), ngoai: () => kham('Bitcoin', v(0)), dai: () => kham('Nghiêng'.repeat(6), { biet: 'tuan', khoe: 'thoi', ai: 'nhom', cu: 'ban', mua: 'du' }) };
+function og() {
+  const c = document.createElement('canvas'), ctx = c.getContext('2d'); c.width = 1200; c.height = 630;
+  const g = ctx.createLinearGradient(0, 0, 0, 630); g.addColorStop(0, '#0c1424'); g.addColorStop(1, '#26395a');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1200, 630);
+  ctx.fillStyle = '#16301f'; ctx.beginPath(); ctx.ellipse(420, 760, 1000, 250, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '800 92px system-ui'; ctx.fillText('Chán Đú', 64, 138);
+  ctx.fillStyle = '#d5deec'; ctx.font = '500 36px system-ui';
+  ctx.fillText('Bạn thích thật,', 66, 200); ctx.fillText('hay đang chạy theo?', 66, 246);
+  veBia(ctx, M[0], 92, 292, 280, 282, true);
+  ctx.save(); ctx.translate(862, 322); ctx.rotate(0.05); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 40;
+  const v = vePhieu(P.mien(), N); ctx.drawImage(v, 48, 48, 984, 984, -262, -262, 524, 524); ctx.restore();
+  return c;
+}
+function icon() {
+  const c = document.createElement('canvas'), i = new Image(); c.width = c.height = 500;
+  i.onload = () => { const x = c.getContext('2d'); x.fillStyle = '#c62f2d'; x.fillRect(0, 0, 500, 500); x.drawImage(i, 0, 0, 500, 500); }; i.src = '../web/icon.svg';
+  return c;
+}
+document.body.append(q === 'og' ? og() : q === 'icon' ? icon() : P[q] ? vePhieu(P[q](), N) : veNghiaDia({ 1: M.slice(0, 1), 2: M.slice(0, 2), 3: M.slice(0, 3), 4: M.slice(0, 4), xau: [M[4], ...M, ...M] }[q]));
+</script>
