@@ -26,6 +26,7 @@ function doiTrang({ dau = false } = {}) {
   $('don').hidden = phieu; $('kq').hidden = !phieu;
   for (const id of ['tab-kham', 'tab-nghia']) $(id).removeAttribute('aria-current');
   $(nghia ? 'tab-nghia' : 'tab-kham').setAttribute('aria-current', 'page');
+  if ($('hop').open) $('hop').close(); // bấm Back khi đang xem ảnh
   document.title = nghia ? 'Nghĩa địa đú · Chán Đú' : phieu ? 'Phiếu khám · Chán Đú' : TUA;
   if (dau) return;
   scrollTo(0, 0);

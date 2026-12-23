@@ -64,7 +64,8 @@ const TIEN = ['coin', 'crypto', 'bitcoin', 'btc', 'eth', 'ethereum', 'usdt', 'to
 const SUC_KHOE = ['nhịn ăn', 'bỏ ăn', 'ăn kiêng', 'fasting', 'giảm cân', 'thuốc', 'vape', 'shisha', 'cần sa', 'ma túy', 'bóng cười', 'rượu', 'bia', 'nhậu', 'tiêm', 'filler', 'botox',
   'ozempic', 'wegovy', 'peptide', 'phẫu thuật', 'nâng mũi', 'cắt mí', 'detox', 'thải độc', 'keto', 'steroid'];
 /** Bắt thừa ("chay tu tu") còn hơn bỏ sót: nhầm thì người đọc chỉ thấy một lời nhắn tử tế. */
-const NGUY_HIEM = ['tự tử', 'tự sát', 'tự hại', 'rạch tay', 'cắt cổ tay', 'nhảy lầu', 'treo cổ', 'kết liễu', 'muốn chết', 'chán sống', 'không muốn sống'];
+const NGUY_HIEM = ['tự tử', 'tự sát', 'tự hại', 'rạch tay', 'cắt cổ tay', 'nhảy lầu', 'treo cổ', 'kết liễu', 'muốn chết', 'chán sống', 'không muốn sống',
+  'tự làm đau', 'kết thúc cuộc đời', 'kết thúc cuộc sống', 'muốn biến mất', 'chết quách', 'chết cho xong', 'chết đi cho xong', 'hết muốn sống', 'chẳng muốn sống', 'chả muốn sống', 'không còn muốn sống', 'không thiết sống', 'không thiết tha sống', 'sống làm gì nữa'];
 /** Bỏ dấu là trùng với từ thông dụng khác (nhau, tiệm), nên chỉ nhận khi gõ đủ dấu. */
 const CAN_DAU = new Set(['nhậu', 'tiêm']);
 
